@@ -1,0 +1,7 @@
+name = "cortexe-home"
+main = "worker/worker.js"
+compatibility_date = "2025-09-01"
+routes = [
+  { pattern = "cortexe.io/*", zone_name = "cortexe.io" },
+  { pattern = "www.cortexe.io/*", zone_name = "cortexe.io" }
+]
