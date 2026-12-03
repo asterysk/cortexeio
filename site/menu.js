@@ -10,6 +10,7 @@ if (!document.getElementById('cxmenu')) {
     ['canvas', 'https://canvas.cortexe.io', 'Canvases for flows, systems and simulations'],
     ['cad', 'https://cad.cortexe.io', 'Interfaces of 2D and 3D modelling programs'],
     ['constructors', 'https://constructors.cortexe.io', 'Every modular way to build things'],
+    ['orb', 'https://orb.cortexe.io', 'Every way to tile the EVRI orb'],
     ['scope', 'https://scope.cortexe.io', 'The catalogue of views'],
     ['showcase', 'https://showcase.cortexe.io', 'One topic through every tool'],
     ['transport', 'https://transport.cortexe.io', 'The transport depiction atlas']

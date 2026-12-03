@@ -170,6 +170,7 @@ const subs=[
  {n:'canvas',u:'https://canvas.cortexe.io',d:'Canvases for building and explaining: workflows, simulations, business models and rediscovered historical diagrams.',e:'n8n, Node-RED, ladder logic, Beer’s VSM, Odum energy diagrams, Gilbreth charts, nomograms'},
  {n:'cad',u:'https://cad.cortexe.io',d:'The interfaces of 2D and 3D computer-aided modelling programs, side by side.',e:'AutoCAD, Fusion, SolidWorks and more'},
  {n:'constructors',u:'https://constructors.cortexe.io',d:'Every modular way to build things, each kit read as a visual language: a grid, a joint rule and a set of parts.',e:'brick studs, Meccano, K’Nex, voxels, tracks, springs, snap circuits'},
+ {n:'orb',u:'https://orb.cortexe.io',d:'Every way to dress a sphere before anything is built on it: panels, cells, seams, grids and markers, live and spinnable.',e:'football panels, Goldberg hexagons, Penrose rhombs, tilings wrapped round a globe, a 4D tesseract'},
  {n:'scope',u:'https://scope.cortexe.io',d:'The catalogue of views: what each display method is for, and where it works best.',e:'dashboards, live feeds, trees, treemaps, timelines'},
  {n:'showcase',u:'https://showcase.cortexe.io',d:'One topic seen through every tool, so you can compare the lenses directly.',e:'electricity, from circuits to Maxwell’s equations'},
  {n:'transport',u:'https://transport.cortexe.io',d:'An atlas of how movement is drawn: routes, networks and the globe.',e:'route maps, transit diagrams, globes, flow lines'},
@@ -185,6 +186,7 @@ const tasks=[
  {t:'See a place',l:['Route map','Transit diagram','Globe'],s:'transport',w:'Choose between true geography and clear connections. Each lens trades one for the other.'},
  {t:'Watch change',l:['Sparklines','Live dashboard','Timeline'],s:'scope',w:'Show the latest value with its recent history, never alone.'},
  {t:'Grasp structure',l:['Tree','Treemap','Nested boxes'],s:'scope',w:'Show the whole and the parts at once: overview first, detail on demand.'},
+ {t:'Lay out a surface',l:['Goldberg hexagons','Football panels','Equal-area cells'],s:'orb',w:'Pick the cells before the content: their count, shape and seams decide where things can go.'},
  {t:'Calculate',l:['Nomogram','Interactive model'],s:'canvas',w:'Let the reader do the sum with their eyes, and check it.'}
 ];
 const tb=document.getElementById('tasks'),an=document.getElementById('answer');
