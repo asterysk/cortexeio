@@ -1,6 +1,6 @@
 # cortexe.io site: build and deploy note
 
-Rev 2 · 2026-12-01 · Cortexe · Mode ~HS
+Rev 3 · 2026-12-21 · Cortexe · Mode ~HS
 
 ## What is live
 
@@ -10,6 +10,7 @@ Rev 2 · 2026-12-01 · Cortexe · Mode ~HS
 | Pages | `/` homepage "Lenses for insight", `/tufte/` homage to Edward Tufte |
 | Worker | `cortexe-home` (Cloudflare account cloudflare@yuqa.net) |
 | Routing | Worker routes `cortexe.io/*` and `www.cortexe.io/*` on zone `cortexe.io` |
+| Builds | Workers Builds trigger `Deploy main` (uuid `766be59f-ff8d-433c-982e-136aab458a8e`) from asterysk/cortexeio; build `python3 scripts/bundle.py`, deploy `npx wrangler deploy`; `*.md` and `docs/` changes do not build |
 | Old origin | The apex A record (184.72.229.176) was kept; the routes sit in front of it. Delete the routes to fall back. |
 | claude.ai copy | https://claude.ai/artifact/PNpQRTnndrivQ3nPWarngG |
 
@@ -25,6 +26,7 @@ Rev 2 · 2026-12-01 · Cortexe · Mode ~HS
 | scope | `hyperscope-views` | Same proxy |
 | cad | `hyprcad-views` | Same proxy |
 | constructors | `hyprconstructors` | Same proxy |
+| dates | `hyprdates` | Script tag in its own page source (repo hyworkx/dates): no wrapper or proxy |
 
 - Proxy code: `worker/menu-proxy.js`. It passes the request to the original Worker and adds `<script src="https://cortexe.io/menu.js">` to HTML pages.
 - The assets-only Workers also received an unused `cx-wrap.js` script (their assets are served directly, so it never runs). Harmless.
@@ -54,14 +56,12 @@ Subdomain content lives in its own Hŷprworkx repos.
 
 ## Updating
 
-1. Edit files in `site/`.
-2. `python3 scripts/bundle.py`
-3. `npx wrangler deploy` (or connect the repo to Cloudflare Workers Builds with build command `python3 scripts/bundle.py`).
+1. Edit files in `site/` on a branch and open a PR.
+2. Merge to `main`: Workers Builds bundles and deploys by itself.
 
 ## Next steps
 
 - Add the menu script tag to each subdomain repo, then retire the wrappers and proxy.
-- Connect the repo to Workers Builds so a push deploys.
 - Check the scope.cortexe.io description on the homepage (written as a placeholder).
 - Decide what to do with the old apex origin at 184.72.229.176.
 
@@ -71,3 +71,4 @@ Subdomain content lives in its own Hŷprworkx repos.
 |---|---|---|---|
 | 1 | 2026-12-01 | ~HS | First build: homepage, /tufte, shared menu incl. cad; deployed as Worker `cortexe-home`; pushed to asterysk/cortexeio |
 | 2 | 2026-12-01 | ~HS | Menu now shows on all six subdomains (wrapper on canvas and transport, `cortexe-menu-proxy` on showcase, scope, cad, constructors); constructors added to menu and homepage; double-draw guard; checked live with rendered pages |
+| 3 | 2026-12-21 | ~HS | dates.cortexe.io added to menu, atlas and task finder; repo connected to Workers Builds (first build succeeded, live menu.js checked) |
