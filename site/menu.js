@@ -11,6 +11,7 @@ if (!document.getElementById('cxmenu')) {
     ['cad', 'https://cad.cortexe.io', 'Interfaces of 2D and 3D modelling programs'],
     ['constructors', 'https://constructors.cortexe.io', 'Every modular way to build things'],
     ['dates', 'https://dates.cortexe.io', 'Every way to show a date and a date range'],
+    ['globe', 'https://globe.cortexe.io', 'Every way to skin a globe'],
     ['orb', 'https://orb.cortexe.io', 'Every way to tile the EVRI orb'],
     ['scope', 'https://scope.cortexe.io', 'The catalogue of views'],
     ['showcase', 'https://showcase.cortexe.io', 'One topic through every tool'],
