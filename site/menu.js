@@ -51,5 +51,6 @@ if (!document.getElementById('cxmenu')) {
     `<a class="mark" href="${base}index.html" title="cortexe home · cortex + exe">cort<span>exe</span></a><ul>` +
     subs.map(([n, u, t]) => `<li><a href="${u}" title="${t}"${cur(n)}>${n}<small>.cortexe.io</small></a></li>`).join('') +
     `<li class="sep" aria-hidden="true"></li>` +
+    `<li><a href="${base}ratios/index.html" title="Every way to show a ratio of two numbers"${cur('ratios')}>/ratios</a></li>` +
     `<li><a href="${base}tufte/index.html"${cur('tufte')}>/tufte</a></li></ul>`;
 }

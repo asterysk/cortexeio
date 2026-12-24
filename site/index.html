@@ -176,9 +176,10 @@ const subs=[
  {n:'scope',u:'https://scope.cortexe.io',d:'The catalogue of views: what each display method is for, and where it works best.',e:'dashboards, live feeds, trees, treemaps, timelines'},
  {n:'showcase',u:'https://showcase.cortexe.io',d:'One topic seen through every tool, so you can compare the lenses directly.',e:'electricity, from circuits to Maxwell’s equations'},
  {n:'transport',u:'https://transport.cortexe.io',d:'An atlas of how movement is drawn: routes, networks and the globe.',e:'route maps, transit diagrams, globes, flow lines'},
+ {n:'/ratios',u:'ratios/index.html',d:'Two numbers, compared every way we could find: written, measured, counted, weighed, geared, played and coloured, with the ways that mislead.',e:'double number line, nomogram, gears, Stern–Brocot tree, Lissajous figures, the cut-off axis',local:1},
  {n:'/tufte',u:'tufte/index.html',d:'A homage to Edward Tufte, whose idea of analytical design runs through all of this.',e:'data-ink, sparklines, small multiples, the six principles',local:1}
 ];
-document.getElementById('atlasList').innerHTML=subs.map(s=>`<li><div class="name"><a href="${s.u}">${s.n}</a><small>${s.local?'cortexe.io/tufte':s.n+'.cortexe.io'}</small></div><div>${s.d}</div><div class="eg">${s.e}</div></li>`).join('');
+document.getElementById('atlasList').innerHTML=subs.map(s=>`<li><div class="name"><a href="${s.u}">${s.n}</a><small>${s.local?'cortexe.io'+s.n:s.n+'.cortexe.io'}</small></div><div>${s.d}</div><div class="eg">${s.e}</div></li>`).join('');
 
 /* task finder */
 const tasks=[
@@ -191,13 +192,14 @@ const tasks=[
  {t:'Lay out a surface',l:['Goldberg hexagons','Football panels','Equal-area cells'],s:'orb',w:'Pick the cells before the content: their count, shape and seams decide where things can go.'},
  {t:'Place in time',l:['Calendar grid','Gantt bar','Time target'],s:'dates',w:'Say which days are in and which are out: a range has two ends, and each needs a rule.'},
  {t:'Skin a sphere',l:['Dot globe','Shaded relief','Day/night blend'],s:'globe',w:'Decide what the surface must carry before you choose its look: a skin that shouts leaves no room for data.'},
+ {t:'Weigh two numbers',l:['Two bars','Double number line','Hundred squares'],s:'/ratios',w:'Decide first whether you mean A against B or A as a share of both: the same pair gives two different percentages.'},
  {t:'Calculate',l:['Nomogram','Interactive model'],s:'canvas',w:'Let the reader do the sum with their eyes, and check it.'}
 ];
 const tb=document.getElementById('tasks'),an=document.getElementById('answer');
 tb.innerHTML=tasks.map((t,i)=>`<button type="button" id="task-${i}" aria-pressed="false" data-i="${i}">${t.t}</button>`).join('');
 const show=i=>{const t=tasks[i],s=subs.find(x=>x.n===t.s);
  tb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
- an.innerHTML=`<div><p class="muted small">Lenses for “${t.t.toLowerCase()}”</p><ol>${t.l.map(x=>`<li>${x}</li>`).join('')}</ol></div><div><p>${t.w}</p><p class="go">Go to <a href="${s.u}">${s.n}${s.local?'':'.cortexe.io'}</a> →</p></div>`};
+ an.innerHTML=`<div><p class="muted small">Lenses for “${t.t.toLowerCase()}”</p><ol>${t.l.map(x=>`<li>${x}</li>`).join('')}</ol></div><div><p>${t.w}</p><p class="go">Go to <a href="${s.u}">${s.local?'cortexe.io':''}${s.n}${s.local?'':'.cortexe.io'}</a> →</p></div>`};
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 show(0);
 }
