@@ -1,6 +1,6 @@
 # cortexe.io site: build and deploy note
 
-Rev 6 · 2026-12-24 · Cortexe · Mode ~HS
+Rev 7 · 2026-12-24 · Cortexe · Mode ~HS
 
 ## What is live
 
@@ -86,3 +86,4 @@ A link such as `https://cortexe.io/ratios/?a=3&b=2` opens the page on that pair
 | 4 | 2026-12-22 | ~HS | globe.cortexe.io added to menu, atlas and task finder ("Skin a sphere") |
 | 5 | 2026-12-24 | ~HS | New page `/ratios/`: 109 views in 12 families; added to menu, atlas and task finder ("Weigh two numbers"); `/ratios` redirects to `/ratios/` |
 | 6 | 2026-12-24 | ~HS | `/ratios/` rev 2: number bar no longer locked to the screen, it sits at the end of the page |
+| 7 | 2026-12-24 | ~HS | `/ratios/` rev 3: money and exchange rates section (12 views), daily rate fetched in the browser from open.er-api.com. Moving to ratios.cortexe.io next (repo hyworkx/ratios) |

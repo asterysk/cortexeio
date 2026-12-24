@@ -1,6 +1,6 @@
 {
  "title": "Ways to show the ratio of two numbers",
- "revision": 2,
+ "revision": 3,
  "revised": "2026-12-24",
  "reads": {"to": "A compared with B", "of": "A as part of A and B together"},
  "families": [
@@ -15,6 +15,7 @@
   {"id": "time", "name": "Time and sound", "note": "A ratio you can hear, tap or watch go round"},
   {"id": "colour", "name": "Colour and texture", "note": "The least exact family. Use it for mood and for maps, with a number beside it"},
   {"id": "chart", "name": "Charts for a story", "note": "Ready-made forms from reports, each one bending the pair towards a different question"},
+  {"id": "money", "name": "Money and exchange rates", "note": "An exchange rate is a ratio with a currency on each side. Here A of one currency is worth B of the other"},
   {"id": "trap", "name": "Ways that mislead", "note": "Common forms that show the wrong ratio. Here so you can spot them"}
  ],
  "views": [
@@ -121,6 +122,18 @@
   {"id": "waterfall", "family": "chart", "name": "Waterfall", "reads": "to", "medium": "visual", "note": "Names the change as its own thing"},
   {"id": "funnel", "family": "chart", "name": "Funnel", "reads": "to", "medium": "visual", "note": "When the smaller came out of the larger"},
   {"id": "sankey", "family": "chart", "name": "Split flow", "reads": "of", "medium": "visual", "note": "Where the whole went"},
+  {"id": "fxsame", "family": "money", "name": "Same worth", "reads": "to", "medium": "visual", "note": "Two amounts, one value"},
+  {"id": "fxtags", "family": "money", "name": "Two price tags", "reads": "to", "medium": "visual", "note": "The rate a shop is quietly using"},
+  {"id": "fxone", "family": "money", "name": "One of each", "reads": "to", "medium": "visual", "note": "Which single unit is worth more. It flips the ratio over"},
+  {"id": "fxtile", "family": "money", "name": "Dealing tile", "reads": "to", "medium": "visual", "note": "How trading screens print a rate"},
+  {"id": "fxboard", "family": "money", "name": "Exchange booth board", "reads": "to", "medium": "visual", "note": "Two rates, and the booth lives in the gap"},
+  {"id": "fxline", "family": "money", "name": "Conversion ruler", "reads": "to", "medium": "visual", "note": "Any amount, both ways, no sums"},
+  {"id": "fxmove", "family": "money", "name": "Up one way, down the other", "reads": "to", "medium": "visual", "note": "A rate and its mirror never move by the same percent"},
+  {"id": "fxround", "family": "money", "name": "There and back", "reads": "to", "medium": "visual", "note": "What the fees really cost"},
+  {"id": "fxthird", "family": "money", "name": "Through a third thing", "reads": "to", "medium": "visual", "note": "How a cross rate is found"},
+  {"id": "fxquote", "family": "money", "name": "Quoted both ways", "reads": "to", "medium": "text", "note": "Always say which currency is the one"},
+  {"id": "fxtable", "family": "money", "name": "Pocket table", "reads": "to", "medium": "text", "note": "For a traveller's wallet"},
+  {"id": "fxmatrix", "family": "money", "name": "Cross table", "reads": "to", "medium": "text", "note": "Grows to any number of currencies"},
   {"id": "trapradius", "family": "trap", "name": "Circles sized by width", "reads": "to", "medium": "visual", "note": "Double the width is four times the ink"},
   {"id": "trapaxis", "family": "trap", "name": "Cut-off axis", "reads": "to", "medium": "visual", "note": "Bars must start at zero"},
   {"id": "trappie", "family": "trap", "name": "Tilted pie", "reads": "of", "medium": "visual", "note": "The near slice gets extra ink"},

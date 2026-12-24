@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ways to show a ratio of two numbers — cortexe</title>
+<title>Ways to show a ratio of two numbers · cortexe.io</title>
 <meta name="description" content="A live catalogue of ways to show the ratio of two numbers: written forms, lengths, areas, angles, counts, geometry, machines, sound, colour, and the ways that mislead. Part of cortexe.io, lenses for insight.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@ section>p{color:var(--mut);max-width:40em;margin:4px 0 18px}
 pre{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;overflow:hidden}
 svg text{font-family:var(--serif)}
 .ti{fill:var(--ink)}.tm{fill:var(--mut)}
-.fa{fill:var(--a)}.fb{fill:var(--b)}.fk{fill:var(--ink)}.fm{fill:var(--mut)}.ff{fill:var(--faint)}.fbg{fill:var(--bg)}.hl{fill:#fff;fill-opacity:.35}
+.inv{fill:var(--bg)}.fa{fill:var(--a)}.fb{fill:var(--b)}.fk{fill:var(--ink)}.fm{fill:var(--mut)}.ff{fill:var(--faint)}.fbg{fill:var(--bg)}.hl{fill:#fff;fill-opacity:.35}
 .sa{stroke:var(--a)}.sb{stroke:var(--b)}.sk{stroke:var(--ink)}.sr{stroke:var(--line)}.sbg{stroke:var(--bg)}.nf{fill:none}.ring{stroke:var(--bg);stroke-width:2}
 .bar{margin-top:52px;border-top:1px solid var(--ink)}
 .bar .in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:14px 0;font-size:16px}
@@ -61,6 +61,7 @@ button{cursor:pointer;border-radius:20px;padding:2px 14px}button:hover{border-co
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg{display:inline-flex;gap:4px}
 #q{width:9em}#sum{color:var(--mut);margin-left:auto}
+.fx{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 22px;font-size:17px}.fx label{display:inline-flex;gap:6px;align-items:center}.fx small{font-size:15px;color:var(--mut)}
 .foot{padding-top:14px;font-size:15px;color:var(--mut)}
 @media(max-width:700px){#cxmenu{position:relative!important}html{scroll-padding-top:12px}
  #sum{width:100%;margin:0}#a,#b{width:4.4em}.seg button{padding:2px 10px}}
@@ -68,6 +69,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </head>
 <body data-page="ratios">
 <nav id="menu"></nav>
+<script src="../menu.js" data-base="../"></script>
 <div class="wrap">
 <div class="top">
   <p class="rev" id="rev"></p>
@@ -90,13 +92,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </div></div>
 <div class="foot"><a href="../index.html">cortexe.io</a>, lenses for insight · machine-readable list: <a href="catalogue.json">catalogue.json</a></div>
 </div>
-<script src="../menu.js" data-base="../"></script>
 <script src="views.js"></script>
 <script>
 (async () => {
 const $ = i => document.getElementById(i), cat = await (await fetch('catalogue.json')).json(), F = { r: 'all', m: 'visual', q: '' }, cards = {};
 $('rev').textContent = `Rev ${cat.revision} · ${cat.revised} · ${cat.views.length} views in ${cat.families.length} families`;
 $('views').innerHTML = cat.families.map(m => `<section id="${m.id}"><h2>${m.name}</h2><p>${m.note}</p><div class="grid">${cat.views.filter(v => v.family === m.id).map(v => `<article class="card" id="v-${v.id}"><header><h3>${v.name}</h3><span>${v.reads === 'to' ? 'A to B' : 'Share'}</span></header><div class="pic"></div><p>${v.note}</p></article>`).join('')}</div></section>`).join('');
+$('money').querySelector('.grid').insertAdjacentHTML('beforebegin', `<div class="fx"><label><b class="ca">A</b> is in <select id="ca"></select></label><label><b class="cb">B</b> is in <select id="cb"></select></label><button id="rate">Use today’s rate</button><small id="rs" role="status">Amounts are the A and B you typed, not a real rate</small><small><a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></small></div>`);
 $('toc').innerHTML = cat.families.map(m => `<li><a href="#${m.id}">${m.name}</a></li>`).join('');
 cat.views.forEach(v => cards[v.id] = $('v-' + v.id));
 const vis = new Set(), io = new IntersectionObserver(es => es.forEach(e => vis[e.isIntersecting ? 'add' : 'delete'](e.target.id.slice(2))));
@@ -109,9 +111,10 @@ const say = () => { const k = cat.views.filter(v => !cards[v.id].hidden).length;
 const filt = () => { cat.views.forEach(v => cards[v.id].hidden = !((F.r === 'all' || v.reads === F.r) && (F.m === 'all' || v.medium === F.m || (F.q && F.m === 'visual')) && (v.name + ' ' + v.note + ' ' + v.family).toLowerCase().includes(F.q)));
   cat.families.forEach(m => { const h = !cat.views.some(v => v.family === m.id && !cards[v.id].hidden); $(m.id).hidden = h; document.querySelector(`#toc a[href="#${m.id}"]`).parentNode.hidden = h; }); say(); };
 const ok = s => { const v = Number(String(s).trim().replace(/,/g, '')); return String(s).trim() && isFinite(v) && v >= 1e-6 && v <= 1e12 ? v : null; };
-const set = (a, b) => { S.a = a; S.b = b; $('a').value = a; $('b').value = b; ['a', 'b'].forEach(i => $(i).removeAttribute('aria-invalid')); hash(); draw(); };
-const hash = () => { try { history.replaceState(null, '', `?a=${S.a}&b=${S.b}${location.hash}`); } catch (e) {} };
-['a', 'b'].forEach(i => $(i).addEventListener('input', () => { const v = ok($(i).value); $(i).setAttribute('aria-invalid', v === null); $('pre').value = ''; if (v === null) { $('sum').textContent = 'Needs a number above zero'; return; } S[i] = v; hash(); draw(); }));
+const names = (() => { try { const d = new Intl.DisplayNames(['en-GB'], { type: 'currency' }); return c => d.of(c); } catch (e) { return c => c; } })(), typed = () => { $('rs').textContent = 'Amounts are the A and B you typed, not a real rate'; };
+const set = (a, b) => { S.a = a; S.b = b; $('a').value = a; $('b').value = b; typed(); ['a', 'b'].forEach(i => $(i).removeAttribute('aria-invalid')); hash(); draw(); };
+const hash = () => { try { history.replaceState(null, '', `?a=${S.a}&b=${S.b}&ca=${S.ca}&cb=${S.cb}${location.hash}`); } catch (e) {} };
+['a', 'b'].forEach(i => $(i).addEventListener('input', () => { const v = ok($(i).value); $(i).setAttribute('aria-invalid', v === null); $('pre').value = ''; if (v === null) { $('sum').textContent = 'Needs a number above zero'; return; } S[i] = v; typed(); hash(); draw(); }));
 $('swap').onclick = () => set(S.b, S.a);
 $('pre').onchange = e => { if (e.target.value) set(...e.target.value.split(',').map(Number)); };
 document.querySelectorAll('[data-r],[data-m]').forEach(b => { if (b.tagName !== 'BUTTON') return; b.onclick = () => { const k = b.dataset.r ? 'r' : 'm'; F[k] = b.dataset[k]; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); filt(); }; });
@@ -123,7 +126,11 @@ $('views').addEventListener('click', e => { const b = e.target.closest('[data-pl
   if (b.dataset.play === 'tones') { const m = Math.min(S.a, S.b), lo = Math.max(S.a, S.b) / m > 8 ? 110 : 220, x = lo * S.a / m, y = lo * S.b / m; note(x, t, .9); note(y, t + 1, .9); note(x, t + 2, 1.6); note(y, t + 2, 1.6); len = 3.7; }
   else { const k = near(16); for (let c = 0; c < 2; c++) { for (let i = 0; i < k.p; i++) note(660, t + c * 3 + i * 3 / k.p, .08); for (let i = 0; i < k.q; i++) note(330, t + c * 3 + i * 3 / k.q, .08); } len = 6; }
   const s = b.dataset.lab || (b.dataset.lab = b.textContent); b.textContent = 'Playing…'; clearTimeout(b._t); b._t = setTimeout(() => b.textContent = s, len * 1000); });
-const u = new URLSearchParams(location.search); set(ok(u.get('a') ?? '') ?? 16, ok(u.get('b') ?? '') ?? 9); filt(); if (on) start();
+const u = new URLSearchParams(location.search); ['ca', 'cb'].forEach(k => { const e = $(k); e.innerHTML = CUR.map(c => `<option value="${c}">${c} · ${names(c)}</option>`).join(''); if (CUR.includes(u.get(k))) S[k] = u.get(k); e.value = S[k]; e.onchange = () => { S[k] = e.value; typed(); hash(); draw(); }; });
+$('rate').onclick = async () => { const b = $('rate'), x = S.ca, y = S.cb; b.disabled = true; $('rs').textContent = 'Fetching the rate…';
+  try { const j = await (await fetch('https://open.er-api.com/v6/latest/' + y)).json(), q = j.rates && j.rates[x]; if (j.result !== 'success' || !q) throw 0; if (S.ca !== x || S.cb !== y) return typed(); set(Number(q.toPrecision(5)), 1); $('rs').textContent = `1 ${y} = ${n(q, 5)} ${x}, daily rate from ${new Date(j.time_last_update_unix * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`; }
+  catch (e) { $('rs').textContent = 'Could not fetch a rate just now, so your numbers are unchanged'; } finally { b.disabled = false; } };
+set(ok(u.get('a') ?? '') ?? 16, ok(u.get('b') ?? '') ?? 9); filt(); if (on) start();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();
 </script>
