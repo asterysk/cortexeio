@@ -13,6 +13,7 @@ if (!document.getElementById('cxmenu')) {
     ['dates', 'https://dates.cortexe.io', 'Every way to show a date and a date range'],
     ['globe', 'https://globe.cortexe.io', 'Every way to skin a globe'],
     ['orb', 'https://orb.cortexe.io', 'Every way to tile the EVRI orb'],
+    ['ratios', 'https://ratios.cortexe.io', 'Every way to show two numbers'],
     ['scope', 'https://scope.cortexe.io', 'The catalogue of views'],
     ['showcase', 'https://showcase.cortexe.io', 'One topic through every tool'],
     ['transport', 'https://transport.cortexe.io', 'The transport depiction atlas']
@@ -51,6 +52,5 @@ if (!document.getElementById('cxmenu')) {
     `<a class="mark" href="${base}index.html" title="cortexe home · cortex + exe">cort<span>exe</span></a><ul>` +
     subs.map(([n, u, t]) => `<li><a href="${u}" title="${t}"${cur(n)}>${n}<small>.cortexe.io</small></a></li>`).join('') +
     `<li class="sep" aria-hidden="true"></li>` +
-    `<li><a href="${base}ratios/index.html" title="Every way to show a ratio of two numbers"${cur('ratios')}>/ratios</a></li>` +
     `<li><a href="${base}tufte/index.html"${cur('tufte')}>/tufte</a></li></ul>`;
 }

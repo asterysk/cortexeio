@@ -1,13 +1,13 @@
 # cortexe.io site: build and deploy note
 
-Rev 8 · 2026-12-24 · Cortexe · Mode ~HS
+Rev 9 · 2026-12-24 · Cortexe · Mode ~HS
 
 ## What is live
 
 | Item | Value |
 |---|---|
 | URL | https://cortexe.io (www redirects to apex) |
-| Pages | `/` homepage "Lenses for insight", `/tufte/` homage to Edward Tufte, `/ratios/` ways to show a ratio of two numbers |
+| Pages | `/` homepage "Lenses for insight", `/tufte/` homage to Edward Tufte (`/ratios` forwards to ratios.cortexe.io) |
 | Worker | `cortexe-home` (Cloudflare account cloudflare@yuqa.net) |
 | Routing | Worker routes `cortexe.io/*` and `www.cortexe.io/*` on zone `cortexe.io` |
 | Builds | Workers Builds trigger `Deploy main` (uuid `766be59f-ff8d-433c-982e-136aab458a8e`) from asterysk/cortexeio; build `python3 scripts/bundle.py`, deploy `npx wrangler deploy`; `*.md` and `docs/` changes do not build |
@@ -28,6 +28,7 @@ Rev 8 · 2026-12-24 · Cortexe · Mode ~HS
 | constructors | `hyprconstructors` | Same proxy |
 | dates | `hyprdates` | Script tag in its own page source (repo hyworkx/dates): no wrapper or proxy |
 | globe | `hyprglobe` | Script tag in its own page source (repo hyworkx/globe): no wrapper or proxy |
+| ratios | `hyprratios` | Script tag in its own page source (repo hyworkx/ratios): no wrapper or proxy. Builds trigger `3330f066-625e-439f-bfbc-0cd56c819edd`, no build command |
 
 - Proxy code: `worker/menu-proxy.js`. It passes the request to the original Worker and adds `<script src="https://cortexe.io/menu.js">` to HTML pages.
 - The assets-only Workers also received an unused `cx-wrap.js` script (their assets are served directly, so it never runs). Harmless.
@@ -47,9 +48,6 @@ Rev 8 · 2026-12-24 · Cortexe · Mode ~HS
 |---|---|
 | `site/index.html` | Homepage: annotated wordmark, six linked small multiples, subdomain atlas, task finder, cortex/exe section |
 | `site/tufte/index.html` | Homage: data-ink demo, sparklines, small multiples, six principles, Minard, vocabulary |
-| `site/ratios/index.html` | Ratios page: layout, number bar at the end of the page, filters, motion and sound |
-| `site/ratios/views.js` | One renderer per view, `V.<id>`; `ANIM.<id>` for the moving ones |
-| `site/ratios/catalogue.json` | The list of views and families, plus the revision shown on the page |
 | `site/menu.js` | Shared menu for cortexe.io and every subdomain |
 | `scripts/bundle.py` | Gzips and inlines `site/` into `worker/worker.js` |
 | `worker/template.js` | `cortexe-home` logic: routing, gzip, security headers |
@@ -62,13 +60,6 @@ Subdomain content lives in its own Hŷprworkx repos.
 
 1. Edit files in `site/` on a branch and open a PR.
 2. Merge to `main`: Workers Builds bundles and deploys by itself.
-
-### Adding a ratio view
-
-1. Add a line to `site/ratios/catalogue.json` and raise `revision` and `revised`
-2. Add `V.<id>` with the same id to `site/ratios/views.js`
-
-A link such as `https://cortexe.io/ratios/?a=3&b=2` opens the page on that pair
 
 ## Next steps
 
@@ -88,3 +79,4 @@ A link such as `https://cortexe.io/ratios/?a=3&b=2` opens the page on that pair
 | 6 | 2026-12-24 | ~HS | `/ratios/` rev 2: number bar no longer locked to the screen, it sits at the end of the page |
 | 7 | 2026-12-24 | ~HS | `/ratios/` rev 3: money and exchange rates section (12 views), daily rate fetched in the browser from open.er-api.com. Moving to ratios.cortexe.io next (repo hyworkx/ratios) |
 | 8 | 2026-12-24 | ~HS | `/ratios/` rev 4: two more sections, "The unit one" (radian, steradian, Mach and others) and "Same value, two numbers" (conversions); now 157 views in 15 families |
+| 9 | 2026-12-24 | ~HS | Ratios moved to ratios.cortexe.io (Worker `hyprratios`, repo hyworkx/ratios); `site/ratios/` removed, old `/ratios` links forward with their numbers |
