@@ -18,7 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--serif);overflow-x:clip;padding-bottom:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--serif);overflow-x:clip;padding-bottom:32px}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1340px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -51,8 +51,8 @@ svg text{font-family:var(--serif)}
 .ti{fill:var(--ink)}.tm{fill:var(--mut)}
 .fa{fill:var(--a)}.fb{fill:var(--b)}.fk{fill:var(--ink)}.fm{fill:var(--mut)}.ff{fill:var(--faint)}.fbg{fill:var(--bg)}.hl{fill:#fff;fill-opacity:.35}
 .sa{stroke:var(--a)}.sb{stroke:var(--b)}.sk{stroke:var(--ink)}.sr{stroke:var(--line)}.sbg{stroke:var(--bg)}.nf{fill:none}.ring{stroke:var(--bg);stroke-width:2}
-.bar{position:fixed;inset:auto 0 0 0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--ink)}
-.bar .in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;max-width:1340px;margin:0 auto;padding:10px max(5vw,16px);font-size:16px}
+.bar{margin-top:52px;border-top:1px solid var(--ink)}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:14px 0;font-size:16px}
 .bar label{display:inline-flex;align-items:center;gap:6px}
 input,button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:36px;padding:2px 8px}
 #a,#b{width:6.5em;font-size:20px}#a{border-bottom:3px solid var(--a)}#b{border-bottom:3px solid var(--b)}
@@ -61,11 +61,9 @@ button{cursor:pointer;border-radius:20px;padding:2px 14px}button:hover{border-co
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg{display:inline-flex;gap:4px}
 #q{width:9em}#sum{color:var(--mut);margin-left:auto}
-.foot{margin-top:60px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mut)}
-#more{display:none}
+.foot{padding-top:14px;font-size:15px;color:var(--mut)}
 @media(max-width:700px){#cxmenu{position:relative!important}html{scroll-padding-top:12px}
- #sum{width:100%;margin:0}#a,#b{width:4.4em}body{padding-bottom:150px}#more{display:inline-block}
- .bar:not(.open) .opt{display:none}.seg button{padding:2px 10px}}
+ #sum{width:100%;margin:0}#a,#b{width:4.4em}.seg button{padding:2px 10px}}
 </style>
 </head>
 <body data-page="ratios">
@@ -74,18 +72,15 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 <div class="top">
   <p class="rev" id="rev"></p>
   <h1>Ways to show a ratio of two numbers</h1>
-  <p class="lede">Two numbers, <span class="ca">A</span> and <span class="cb">B</span>, shown every way we could find. Change them in the bar at the bottom and every picture redraws</p>
+  <p class="lede">Two numbers, <span class="ca">A</span> and <span class="cb">B</span>, shown every way we could find. <a href="#numbers">Change them at the bottom of the page</a> and every picture redraws</p>
   <p class="lede">Each view answers one of two questions. <b>A to B</b> compares them with each other. <b>Share</b> treats them as parts of one whole</p>
   <ul class="toc" id="toc"></ul>
 </div>
 <main id="views"></main>
-<div class="foot"><a href="../index.html">cortexe.io</a>, lenses for insight · machine-readable list: <a href="catalogue.json">catalogue.json</a></div>
-</div>
-<div class="bar" role="region" aria-label="The two numbers"><div class="in">
+<div class="bar" id="numbers" role="region" aria-label="The two numbers"><div class="in">
   <label><b class="ca">A</b><input id="a" inputmode="decimal" autocomplete="off"></label>
   <button id="swap" aria-label="Swap A and B">⇄</button>
   <label><b class="cb">B</b><input id="b" inputmode="decimal" autocomplete="off"></label>
-  <button id="more" aria-expanded="false">Filters</button>
   <label class="opt">Try <select id="pre"><option value="">an example</option><option value="1,1">1 : 1, equal</option><option value="3,2">3 : 2, a musical fifth</option><option value="4,3">4 : 3, old screens</option><option value="16,9">16 : 9, new screens</option><option value="1.618034,1">1.618 : 1, golden</option><option value="22,7">22 : 7, nearly π</option><option value="2,5">2 : 5, B is larger</option><option value="51,49">51 : 49, a close call</option><option value="100,3">100 : 3, lopsided</option></select></label>
   <span class="seg opt" role="group" aria-label="Question"><button data-r="all" aria-pressed="true">All</button><button data-r="to" aria-pressed="false">A to B</button><button data-r="of" aria-pressed="false">Share</button></span>
   <span class="seg opt" role="group" aria-label="Form"><button data-m="visual" aria-pressed="true">Visual</button><button data-m="text" aria-pressed="false">Text</button><button data-m="all" aria-pressed="false">Both</button></span>
@@ -93,6 +88,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
   <input type="search" id="q" class="opt" placeholder="Search" aria-label="Search views">
   <span id="sum" role="status"></span>
 </div></div>
+<div class="foot"><a href="../index.html">cortexe.io</a>, lenses for insight · machine-readable list: <a href="catalogue.json">catalogue.json</a></div>
+</div>
 <script src="../menu.js" data-base="../"></script>
 <script src="views.js"></script>
 <script>
@@ -115,7 +112,6 @@ const ok = s => { const v = Number(String(s).trim().replace(/,/g, '')); return S
 const set = (a, b) => { S.a = a; S.b = b; $('a').value = a; $('b').value = b; ['a', 'b'].forEach(i => $(i).removeAttribute('aria-invalid')); hash(); draw(); };
 const hash = () => { try { history.replaceState(null, '', `?a=${S.a}&b=${S.b}${location.hash}`); } catch (e) {} };
 ['a', 'b'].forEach(i => $(i).addEventListener('input', () => { const v = ok($(i).value); $(i).setAttribute('aria-invalid', v === null); $('pre').value = ''; if (v === null) { $('sum').textContent = 'Needs a number above zero'; return; } S[i] = v; hash(); draw(); }));
-$('more').onclick = () => $('more').setAttribute('aria-expanded', document.querySelector('.bar').classList.toggle('open'));
 $('swap').onclick = () => set(S.b, S.a);
 $('pre').onchange = e => { if (e.target.value) set(...e.target.value.split(',').map(Number)); };
 document.querySelectorAll('[data-r],[data-m]').forEach(b => { if (b.tagName !== 'BUTTON') return; b.onclick = () => { const k = b.dataset.r ? 'r' : 'm'; F[k] = b.dataset[k]; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); filt(); }; });

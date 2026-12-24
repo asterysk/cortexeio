@@ -1,6 +1,6 @@
 # cortexe.io site: build and deploy note
 
-Rev 5 · 2026-12-24 · Cortexe · Mode ~HS
+Rev 6 · 2026-12-24 · Cortexe · Mode ~HS
 
 ## What is live
 
@@ -47,7 +47,7 @@ Rev 5 · 2026-12-24 · Cortexe · Mode ~HS
 |---|---|
 | `site/index.html` | Homepage: annotated wordmark, six linked small multiples, subdomain atlas, task finder, cortex/exe section |
 | `site/tufte/index.html` | Homage: data-ink demo, sparklines, small multiples, six principles, Minard, vocabulary |
-| `site/ratios/index.html` | Ratios page: layout, bottom bar, filters, motion and sound |
+| `site/ratios/index.html` | Ratios page: layout, number bar at the end of the page, filters, motion and sound |
 | `site/ratios/views.js` | One renderer per view, `V.<id>`; `ANIM.<id>` for the moving ones |
 | `site/ratios/catalogue.json` | The list of views and families, plus the revision shown on the page |
 | `site/menu.js` | Shared menu for cortexe.io and every subdomain |
@@ -85,3 +85,4 @@ A link such as `https://cortexe.io/ratios/?a=3&b=2` opens the page on that pair
 | 3 | 2026-12-21 | ~HS | dates.cortexe.io added to menu, atlas and task finder; repo connected to Workers Builds (first build succeeded, live menu.js checked) |
 | 4 | 2026-12-22 | ~HS | globe.cortexe.io added to menu, atlas and task finder ("Skin a sphere") |
 | 5 | 2026-12-24 | ~HS | New page `/ratios/`: 109 views in 12 families; added to menu, atlas and task finder ("Weigh two numbers"); `/ratios` redirects to `/ratios/` |
+| 6 | 2026-12-24 | ~HS | `/ratios/` rev 2: number bar no longer locked to the screen, it sits at the end of the page |
